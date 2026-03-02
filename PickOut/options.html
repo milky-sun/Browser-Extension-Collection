@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PickOut - Settings</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f5f7;
+            margin: 0;
+            padding: 40px;
+            color: #333;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            padding: 30px;
+        }
+        h1 { margin-top: 0; border-bottom: 2px solid #e0e0e0; padding-bottom: 10px; }
+        .section { margin-bottom: 24px; }
+        .section-title { font-size: 16px; font-weight: bold; margin-bottom: 10px; color: #1a73e8; }
+        .input-group { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+        
+        input[type="text"], input[type="number"] {
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            width: 150px;
+        }
+        input.full-width { width: 100%; max-width: 400px; }
+        
+        .checkbox-group { display: flex; gap: 15px; flex-wrap: wrap; }
+        .checkbox-item { display: flex; align-items: center; gap: 4px; }
+        
+        #logArea {
+            width: 100%;
+            height: 200px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            padding: 10px;
+            background-color: #f9f9f9;
+            font-family: monospace;
+            resize: vertical;
+            box-sizing: border-box;
+            white-space: pre-wrap;
+            overflow-y: auto;
+        }
+        .button-group { margin-top: 10px; display: flex; gap: 10px; }
+        button {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            background-color: #1a73e8;
+            color: white;
+            transition: background-color 0.2s;
+        }
+        button:hover { background-color: #1557b0; }
+        button.danger { background-color: #d93025; }
+        button.danger:hover { background-color: #b3261e; }
+        
+        .save-status {
+            color: #4CAF50;
+            font-weight: bold;
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+        .save-status.visible { opacity: 1; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>PickOut Settings</h1>
+
+        <div class="section">
+            <div class="section-title">Save Directory</div>
+            <div class="input-group">
+                <input type="text" id="saveDirectory" class="full-width" placeholder="例如: MyImages (默认保存在下载文件夹根目录)">
+            </div>
+            <small style="color: #666;">注意：基于浏览器安全限制，文件只能保存在默认下载文件夹或其子文件夹内。</small>
+        </div>
+
+        <div class="section">
+            <div class="section-title">File Size Filter (KB)</div>
+            <div class="input-group">
+                <span>Min:</span> <input type="number" id="minFileSizeKb" min="0">
+                <span>Max:</span> <input type="number" id="maxFileSizeKb" min="0">
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">Picture Size Filter (Pixels)</div>
+            <div class="input-group">
+                <span>Width Min:</span> <input type="number" id="minWidthPx" min="0">
+                <span>Width Max:</span> <input type="number" id="maxWidthPx" min="0">
+            </div>
+            <div class="input-group">
+                <span>Height Min:</span> <input type="number" id="minHeightPx" min="0">
+                <span>Height Max:</span> <input type="number" id="maxHeightPx" min="0">
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">Name Filtering</div>
+            <div class="input-group">
+                <span>Prefix (A):</span> <input type="text" id="namePrefix" placeholder="必须以该文字开头">
+            </div>
+            <div class="input-group">
+                <span>Suffix (B):</span> <input type="text" id="nameSuffix" placeholder="必须以该文字结尾">
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">File Type Filter</div>
+            <div class="checkbox-group" id="fileTypeGroup">
+                <label class="checkbox-item"><input type="checkbox" value="jpg"> .jpg / .jpeg</label>
+                <label class="checkbox-item"><input type="checkbox" value="png"> .png</label>
+                <label class="checkbox-item"><input type="checkbox" value="gif"> .gif</label>
+                <label class="checkbox-item"><input type="checkbox" value="webp"> .webp</label>
+                <label class="checkbox-item"><input type="checkbox" value="svg"> .svg</label>
+            </div>
+        </div>
+
+        <div class="section">
+            <button id="saveSettingsBtn">Save All Settings</button>
+            <span id="saveStatus" class="save-status">Settings Saved!</span>
+        </div>
+
+        <div class="section">
+            <div class="section-title">Log</div>
+            <textarea id="logArea" readonly></textarea>
+            <div class="button-group">
+                <button id="copyLogBtn">Copy Logs</button>
+                <button id="clearLogBtn" class="danger">Clear Logs</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="options.js"></script>
+</body>
+</html>

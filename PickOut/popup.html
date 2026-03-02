@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PickOut 控制面板</title>
+    <style>
+        body {
+            width: 240px;
+            padding: 16px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f9f9f9;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            font-size: 14px;
+            font-weight: bold;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.2s, color 0.2s;
+        }
+        /* 默认灰色 (未开始收集) */
+        #toggleButton {
+            background-color: #e0e0e0;
+            color: #333333;
+        }
+        /* 绿色 (正在收集) */
+        #toggleButton.active {
+            background-color: #4CAF50;
+            color: white;
+        }
+        #settingsButton {
+            background-color: #ffffff;
+            color: #333333;
+            border: 1px solid #cccccc;
+        }
+        #settingsButton:hover {
+            background-color: #f0f0f0;
+        }
+        .title {
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="title">PickOut</div>
+    <button id="toggleButton">Start Collecting</button>
+    <button id="settingsButton">Setting</button>
+
+    <script src="popup.js"></script>
+</body>
+</html>

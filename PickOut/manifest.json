@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "PickOut",
+  "version": "1.0.0",
+  "description": "按接收顺序和设定条件（尺寸、大小、名称、类型）自动筛选并收集网页图片。",
+  "permissions": [
+    "webRequest",
+    "downloads",
+    "storage"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "PickOut 控制面板"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  }
+}
